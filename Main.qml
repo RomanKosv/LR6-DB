@@ -15,13 +15,11 @@ Window {
         anchors.margins: 20
         spacing: 15
 
-        // Заголовок
         Text {
             Layout.fillWidth: true
             text: "Cinema Management System"
         }
 
-        // Кнопки для открытия таблиц
         RowLayout {
             Layout.fillWidth: true
             spacing: 10
@@ -69,89 +67,11 @@ Window {
                 onClicked: ticketsWindow.show()
             }
 
-            // Button {
-            //     text: "Discounts"
-            //     width: 120
-            //     height: 40
-            //     font.pixelSize: 14
-            //     background: Rectangle {
-            //         color: parent.hovered ? "#d13438" : "#cc0000"
-            //         radius: 5
-            //     }
-            //     contentItem: Text {
-            //         text: parent.text
-            //         color: "white"
-            //         horizontalAlignment: Text.AlignHCenter
-            //         verticalAlignment: Text.AlignVCenter
-            //         font: parent.font
-            //     }
-            //     onClicked: discountsWindow.show()
-            // }
 
-            // Button {
-            //     text: "Halls"
-            //     width: 120
-            //     height: 40
-            //     font.pixelSize: 14
-            //     background: Rectangle {
-            //         color: parent.hovered ? "#7f7f00" : "#666600"
-            //         radius: 5
-            //     }
-            //     contentItem: Text {
-            //         text: parent.text
-            //         color: "white"
-            //         horizontalAlignment: Text.AlignHCenter
-            //         verticalAlignment: Text.AlignVCenter
-            //         font: parent.font
-            //     }
-            //     onClicked: hallsWindow.show()
-            // }
         }
 
-        // // Информационная панель
-        // Rectangle {
-        //     Layout.fillWidth: true
-        //     Layout.fillHeight: true
-        //     border.width: 1
-
-        //     ColumnLayout {
-        //         anchors.fill: parent
-        //         anchors.margins: 20
-        //         spacing: 10
-
-        //         Text {
-        //             text: "Database Information"
-        //             font.pixelSize: 18
-        //             font.bold: true
-        //             color: "#333333"
-        //         }
-
-        //         Text {
-        //             text: "• Films: Информация о фильмах (название, возрастное ограничение, формат)"
-        //             Layout.fillWidth: true
-        //         }
-
-        //         Text {
-        //             text: "• Screenings: Расписание сеансов (дата/время, зал, фильм, цена)"
-        //             Layout.fillWidth: true
-        //         }
-
-        //         Text {
-        //             text: "• Discounts: Доступные скидки (название, процент, условия)"
-        //             Layout.fillWidth: true
-        //         }
-
-        //         Text {
-        //             text: "• Halls: Информация о залах (название, адрес, техническое оснащение)"
-        //             Layout.fillWidth: true
-        //         }
-
-        //         Item { Layout.fillHeight: true }
-        //     }
-        // }
     }
 
-    // ===== ОКНО FILMS =====
     Window {
         id: filmsWindow
         width: 700
@@ -435,111 +355,5 @@ Window {
         }
     }
 
-    // // ===== ОКНО DISCOUNTS =====
-    // Window {
-    //     id: discountsWindow
-    //     width: 600
-    //     height: 400
-    //     title: "Discounts"
-    //     modality: Qt.ApplicationModal
 
-    //     ColumnLayout {
-    //         anchors.fill: parent
-    //         anchors.margins: 10
-    //         spacing: 10
-
-    //         Text {
-    //             text: "Discounts Database"
-    //             font.pixelSize: 18
-    //             font.bold: true
-    //             Layout.alignment: Qt.AlignHCenter
-    //         }
-
-    //         TableView {
-    //             id: discountsTable
-    //             Layout.fillWidth: true
-    //             Layout.fillHeight: true
-    //             columnSpacing: 1
-    //             rowSpacing: 1
-    //             clip: true
-
-    //             model: dbManager.getDiscountsModel()
-
-    //             delegate: Rectangle {
-    //                 color: row % 2 === 0 ? "#ffffff" : "#f5f5f5"
-    //                 border.color: "#e0e0e0"
-    //                 implicitWidth: text.implicitWidth + 20
-    //                 implicitHeight: 30
-
-    //                 Text {
-    //                     id: text
-    //                     text: display
-    //                     padding: 5
-    //                     verticalAlignment: Text.AlignVCenter
-    //                     font.pixelSize: 11
-    //                 }
-    //             }
-    //         }
-
-    //         Button {
-    //             text: "Close"
-    //             Layout.alignment: Qt.AlignRight
-    //             onClicked: discountsWindow.close()
-    //         }
-    //     }
-    // }
-
-    // // ===== ОКНО HALLS =====
-    // Window {
-    //     id: hallsWindow
-    //     width: 700
-    //     height: 400
-    //     title: "Halls"
-    //     modality: Qt.ApplicationModal
-
-    //     ColumnLayout {
-    //         anchors.fill: parent
-    //         anchors.margins: 10
-    //         spacing: 10
-
-    //         Text {
-    //             text: "Halls Database"
-    //             font.pixelSize: 18
-    //             font.bold: true
-    //             Layout.alignment: Qt.AlignHCenter
-    //         }
-
-    //         TableView {
-    //             id: hallsTable
-    //             Layout.fillWidth: true
-    //             Layout.fillHeight: true
-    //             columnSpacing: 1
-    //             rowSpacing: 1
-    //             clip: true
-
-    //             model: dbManager.getHallsModel()
-
-    //             delegate: Rectangle {
-    //                 color: row % 2 === 0 ? "#ffffff" : "#f5f5f5"
-    //                 border.color: "#e0e0e0"
-    //                 implicitWidth: text.implicitWidth + 20
-    //                 implicitHeight: 30
-
-    //                 Text {
-    //                     id: text
-    //                     text: display
-    //                     padding: 5
-    //                     verticalAlignment: Text.AlignVCenter
-    //                     font.pixelSize: 11
-    //                 }
-    //             }
-    //         }
-
-    //         Button {
-    //             text: "Close"
-    //             Layout.alignment: Qt.AlignRight
-    //             onClicked: hallsWindow.close()
-    //         }
-    //     }
-    // }
 }
