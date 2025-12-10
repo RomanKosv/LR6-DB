@@ -68,7 +68,6 @@ bool DatabaseManager::tryReserveTicket(const QString& ticketNum, const QString& 
 
     QSqlQuery q(db);
 
-    // 1. Проверяем уникальность билета
     q.prepare("SELECT 1 FROM Tickets WHERE TicketNumber = ? AND TicketSeries = ?");
     q.addBindValue(ticketNum);
     q.addBindValue(series);
@@ -77,7 +76,6 @@ bool DatabaseManager::tryReserveTicket(const QString& ticketNum, const QString& 
         return false;  // билет уже есть
     }
 
-    // 2. Проверяем доступность места
     q.prepare("SELECT Reserved FROM seats_reserve WHERE ScreeningDateTime = ? AND HallID = ? AND RowNumber = ? AND SeatNumber = ?");
     q.addBindValue(screeningDT.toString("yyyy-MM-dd hh:mm:ss"));
     q.addBindValue(hallID);
@@ -88,7 +86,6 @@ bool DatabaseManager::tryReserveTicket(const QString& ticketNum, const QString& 
         return false;  // место занято
     }
 
-    // 3. Создаём билет
     q.prepare("INSERT INTO Tickets (TicketNumber, TicketSeries, FiscalDocumentNumber, ScreeningDateTime, HallID, RowNumber, SeatNumber, PurchasedWithPushkinCard, WasRefunded) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0)");
     q.addBindValue(ticketNum);
     q.addBindValue(series);
