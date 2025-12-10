@@ -13,7 +13,7 @@ int main(int argc, char *argv[])
     QGuiApplication app(argc, argv);
 
     DatabaseManager db;
-    if (!db.initDatabase("C:/Users/Public/LR_DB_R/cinema.db")) {
+    if (!db.initDatabase("./cinema.db")) {
         qWarning() << "Failed to initialize database";
         return -1;
     }
